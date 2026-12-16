@@ -33,4 +33,6 @@ python3 main.py
 
 Writes one 1024x1024 PNG (<= 1 MiB) to `/output/entry.png`
 (`$MAKEFUN_OUTPUT_DIR` or an argv path can override the destination for
-local testing). Python 3 + Pillow only, deterministic.
+local testing). Python 3 + Pillow, deterministic; in a sandbox without
+Pillow it falls back to the bundled `entry.png`, the exact output of this
+same drawing code.
