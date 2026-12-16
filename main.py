@@ -261,9 +261,10 @@ def draw_dog(c):
     for t in range(4):  # feathering strokes along the plume
         x0, y0 = 752 + t * 40, 800 - t * 44
         c.line([(x0, y0), (x0 + 34, y0 - 30)], GOLD_DARK, 6)
-    # wag motion arcs
-    c.arc([838, 540, 962, 664], -50, 40, GOLD_DEEP, 6)
-    c.arc([862, 516, 1006, 660], -50, 36, GOLD_DEEP, 6)
+    # wag motion arcs, kept tight to the tail tip so they read as motion,
+    # not as a stray line clipped by the frame edge
+    c.arc([844, 532, 944, 632], -38, 38, GOLD_DEEP, 6)
+    c.arc([866, 522, 978, 634], -32, 32, GOLD_DEEP, 5)
     fluff_cloud(c, 894, 592, 34, n=6)  # fluff caught on the tail tip
 
     # haunches (sitting, splayed)
@@ -328,6 +329,9 @@ def draw_dog(c):
     c.line([(446, 528), (470, 518), (554, 518), (578, 528)], INK, 7)
     # a single guilty fang peeking out, because of course
     c.poly([(548, 520), (568, 520), (558, 546)], (255, 255, 255), INK, 4)
+    # ...with one strand of stuffing still dangling from it: the smoking gun
+    c.line([(558, 544), (568, 562), (562, 578)], FLUFF_SHADE, 6)
+    fluff_cloud(c, 564, 596, 30, n=7)
 
     # eyes: huge, round, and slid hard sideways toward the wreckage
     for ex in (436, 588):
